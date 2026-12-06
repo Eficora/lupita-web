@@ -14,6 +14,9 @@ Tienda de piñatas en HTML estático. No necesita base de datos ni servidor espe
 | `privacidad.html` | Política de privacidad |
 | `cookies.html` | Política de cookies |
 | `legal.html` | Redirige a aviso-legal.html (por enlaces antiguos) |
+| `catalogo.json` | **Precios** de cada piñata y de los envíos. Para cambiar un precio, cambia solo el número |
+| `gracias.html` | Página que ve el cliente después de pagar |
+| `servidor-pagos/worker.js` | Servidor de pagos (Cloudflare Worker). Lee los precios de catalogo.json y crea el pago en Stripe |
 | `css/fuentes.css` + `fonts/` | Fuentes Baloo 2 y Nunito alojadas en la web (sin Google) |
 | `css/lupita.css` | Colores, letras y diseño de la marca |
 | `js/config.js` | **Lo único que se cambia a mano**: WhatsApp, precio, envíos y enlaces de pago |

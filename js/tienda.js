@@ -1,49 +1,22 @@
 /* Lupita · lógica de la tienda */
-(function () {
+function iniciar(CAT) {
   const C = window.LUPITA;
   const $ = (id) => document.getElementById(id);
-  const eur = (n) => (n ? n.toLocaleString("es-ES") + " €" : "Gratis");
+  const eur = (n) => (n ? n.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " €" : "Gratis");
   const MED = "45 × 65 × 35 cm";
 
-  // Catálogo: [archivo, nombre, categoría, frase]
-  const PEQUES = [
-    ["leon", "León", "Animales", "El rey de la fiesta. Ruge de alegría."],
-    ["dino", "Dinosaurio", "Animales", "Dino-mita total."],
-    ["abeja", "Abejita", "Animales", "Zumbando de ganas de romperse."],
-    ["unicornio", "Unicornio arcoíris", "Fantasía", "Mágico por fuera, sorpresa por dentro."],
-    ["pulpo", "Pulpo", "Animales", "Ocho brazos para abrazar la fiesta."],
-    ["elefanta", "Elefanta con lazo", "Animales", "Nunca olvidará tu cumple."],
-    ["monstruo", "Monstruo de un ojo", "Fantasía", "Da miedo… de lo divertido que es."],
-    ["jirafa", "Jirafa", "Animales", "La más alta de la fiesta."],
-    ["patito", "Patito", "Animales", "Cuac, cuac… ¡a romperlo!"],
-    ["loro", "Loro", "Animales", "Repite conmigo: ¡feliz cumple!"],
-    ["sirena", "Sirena", "Fantasía", "No sabemos si nada, pero en tu fiesta va a triunfar."],
-    ["unicornios", "Unicornio rosa", "Fantasía", "Melena de fiesta y cuerno de oro."],
-    ["vaca", "Vaquita", "Animales", "Muuucha diversión."],
-    ["caballo", "Caballo", "Animales", "Al galope hacia la fiesta."],
-    ["burro", "Burrito", "Animales", "El clásico que nunca falla."],
-    ["mariposa", "Mariposa de flores", "Fantasía", "Vuela alto, cae llena de sorpresas."],
-    ["balon", "Balón de fútbol", "Deportes", "Gol asegurado en tu cumple."],
-    ["estrella", "Estrella clásica", "Clásicas", "La piñata de toda la vida, con sus siete picos."]
-  ];
-  const ADULTOS = [
-    ["acordeon", "Acordeón", "Música", "Para fiestas que suenan a vallenato."],
-    ["radio", "Radio retro", "Música", "Sube el volumen y dale fuerte."],
-    ["discos", "Discos de vinilo", "Música", "Un temazo de piñata."],
-    ["guitarra", "Guitarra plateada", "Música", "Rockea la fiesta."],
-    ["pina", "Piña tropical", "Fiesta", "Una piña para tu piña de amigos."],
-    ["boladisco", "Bola de discoteca", "Fiesta", "Que brille hasta romperse."],
-    ["calavera", "Calavera mexicana", "Fiesta", "Fiesta hasta los huesos."],
-    ["cuerpos", "Cuerpos en lencería", "Picantes +18", "Para despedidas que nadie va a recordar. Bueno, casi."],
-    ["tanga", "Culito con tanga", "Picantes +18", "Un culito con mucho arte."],
-    ["payaso", "Payaso pícaro", "Picantes +18", "El invitado más atrevido de la noche."],
-    ["cerditos", "Cerditos traviesos", "Picantes +18", "Muy cariñosos. Demasiado."]
-  ];
+  // El catálogo (precios, envíos y piñatas) está en catalogo.json
+  const PEQUES = CAT.pinatas.filter((p) => p.seccion === "peques").map((p) => [p.id, p.nombre, p.categoria, p.frase]);
+  const ADULTOS = CAT.pinatas.filter((p) => p.seccion === "adultos").map((p) => [p.id, p.nombre, p.categoria, p.frase]);
+  const PRECIO = Object.fromEntries(CAT.pinatas.map((p) => [p.id, p.precio]));
+  const ENVIOS = CAT.envios;
+  const MINIMO = Math.min(...CAT.pinatas.map((p) => p.precio));
+  const desdeTxt = (n) => (CAT.pinatas.some((p) => p.precio !== n) ? "desde " : "") + (n ? n.toLocaleString("es-ES") + " €" : "Gratis");
   const COL_P = ["#FFE7A0", "#C9F0EE", "#FFD3E4"];
   const COL_A = ["#3B1F48", "#4A2553", "#341A40"];
   const TODAS = [...PEQUES.map((p) => [...p, "p"]), ...ADULTOS.map((p) => [...p, "a"])];
 
-  let mayor = false, actual = null, envio = C.envios[0].id, pendiente = null;
+  let mayor = false, actual = null, envio = ENVIOS[0].id, pendiente = null;
   try { mayor = localStorage.getItem("lupita-18") === "1"; } catch (e) {}
   const filtro = { p: "Todas", a: "Todas" };
 
@@ -64,7 +37,7 @@
       return `<article class="card">
         ${esPicante(c) ? '<span class="tag18">+18</span>' : ""}
         <div class="bola${oculta ? " velo" : ""}" style="--c:${color(lista, s, k)}"><img src="img/pinatas/${s}.webp" alt="Piñata ${n}" loading="lazy" width="600" height="600"></div>
-        <span class="pega">${eur(C.precio)}</span>
+        <span class="pega">${eur(PRECIO[s])}</span>
         <h3>${n}</h3>
         <div class="med">${MED}</div>
         <p class="frase">${f}</p>
@@ -79,9 +52,12 @@
   const PAGINA = document.body.dataset.pagina;
 
   // Tabla de envíos
-  if ($("tablaEnvios")) $("tablaEnvios").innerHTML = `<tr><td>Piñata en 3D<small>${MED}, sin relleno</small></td><td class="p">${eur(C.precio)}</td></tr>` +
-    C.envios.map((e) => `<tr><td>${e.nombre}<small>${e.detalle}</small></td><td class="p">${e.precio ? "+ " + eur(e.precio) : "Gratis"}</td></tr>`).join("");
-  document.querySelectorAll("[data-precio]").forEach((el) => (el.textContent = eur(C.precio)));
+  if ($("tablaEnvios")) $("tablaEnvios").innerHTML = `<tr><td>Piñata en 3D<small>${MED}, sin relleno</small></td><td class="p">${desdeTxt(MINIMO)}</td></tr>` +
+    ENVIOS.map((e) => `<tr><td>${e.nombre}<small>${e.detalle}</small></td><td class="p">${e.precio ? "+ " + eur(e.precio) : "Gratis"}</td></tr>`).join("");
+  document.querySelectorAll("[data-precio]").forEach((el) => {
+    const m = el.closest("[data-abrir]");
+    if (!el.closest("#ficha")) el.textContent = m && PRECIO[m.dataset.abrir] ? eur(PRECIO[m.dataset.abrir]) : desdeTxt(MINIMO);
+  });
 
   // Ficha
   const body = document.body;
@@ -92,7 +68,8 @@
     const lista = p[4] === "p" ? PEQUES : ADULTOS;
     $("fBola").style.setProperty("--c", color(lista, s, p[4]));
     $("fImg").src = `img/pinatas/${s}.webp`; $("fImg").alt = "Piñata " + p[1];
-    $("fNombre").textContent = p[1]; $("fFrase").textContent = p[3];
+    $("fNombre").textContent = p[1];
+    document.querySelectorAll("#ficha [data-precio]").forEach((el) => (el.textContent = eur(PRECIO[s]))); $("fFrase").textContent = p[3];
     $("avisoPago").textContent = "Pago seguro con tarjeta, Apple Pay o Google Pay. ¿Prefieres Bizum? Pide por WhatsApp.";
     pintarFicha();
     body.classList.add("abierta"); $("ficha").setAttribute("aria-hidden", "false");
@@ -103,24 +80,29 @@
     $("ficha").setAttribute("aria-hidden", "true");
   }
   function pintarFicha() {
-    $("opcEnvio").innerHTML = C.envios.map((e) =>
+    $("opcEnvio").innerHTML = ENVIOS.map((e) =>
       `<button type="button" class="envio" role="radio" aria-checked="${envio === e.id}" data-envio="${e.id}"><i class="pto"></i><span>${e.nombre}<small>${e.detalle}</small></span><em>${e.precio ? "+ " + eur(e.precio) : "Gratis"}</em></button>`).join("");
-    const e = C.envios.find((x) => x.id === envio);
+    const e = ENVIOS.find((x) => x.id === envio), pr = PRECIO[actual.s];
     $("rEnvio").textContent = eur(e.precio);
-    $("rTotal").textContent = eur(C.precio + e.precio);
-    const msg = `¡Hola Lupita! Quiero la piñata ${actual.n} (${MED}).\nEntrega: ${e.nombre} (${eur(e.precio)})\nTotal: ${eur(C.precio + e.precio)}`;
+    $("rTotal").textContent = eur(pr + e.precio);
+    const msg = `¡Hola Lupita! Quiero la piñata ${actual.n} (${MED}).\nEntrega: ${e.nombre} (${eur(e.precio)})\nTotal: ${eur(pr + e.precio)}`;
     $("fWa").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
   }
-  function pagar() {
-    const link = C.pagos[envio];
-    if (link) {
-      const u = new URL(link);
-      u.searchParams.set("client_reference_id", actual.s);
-      window.location.href = u.toString();
-    } else {
-      $("avisoPago").textContent = "El pago con tarjeta llega muy pronto. De momento, pide por WhatsApp y te mandamos el Bizum.";
+  async function pagar() {
+    const aviso = $("avisoPago"), boton = $("pagar");
+    if (!C.pagosApi) { aviso.textContent = "El pago con tarjeta llega muy pronto. De momento, pide por WhatsApp y te mandamos el Bizum."; return; }
+    boton.disabled = true; boton.textContent = "Abriendo el pago seguro…";
+    try {
+      const r = await fetch(C.pagosApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pinata: actual.s, envio }) });
+      const d = await r.json();
+      if (!r.ok || !d.url) throw new Error(d.error || "Error");
+      window.location.href = d.url;
+    } catch (err) {
+      aviso.textContent = "Uy, el pago no se pudo abrir. Inténtalo otra vez o pide por WhatsApp.";
+      boton.disabled = false; boton.textContent = "Pagar con tarjeta";
     }
   }
+  window.addEventListener("pageshow", () => { if ($("pagar")) { $("pagar").disabled = false; $("pagar").textContent = "Pagar con tarjeta"; } });
 
   // Personalizada
   let fotos = [];
@@ -184,4 +166,9 @@
   pintar();
   // Página de adultos: pedir la edad al entrar
   if (PAGINA === "adultos" && !mayor) { $("puerta").classList.add("on"); body.classList.add("edad"); $("si18").focus(); }
-})();
+}
+
+fetch("catalogo.json", { cache: "no-cache" })
+  .then((r) => r.json())
+  .then(iniciar)
+  .catch(() => { document.body.insertAdjacentHTML("afterbegin", '<p style="background:#FFC928;padding:10px;text-align:center;margin:0">No se pudo cargar el catálogo. Recarga la página o escríbenos por WhatsApp.</p>'); });

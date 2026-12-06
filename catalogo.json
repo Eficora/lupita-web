@@ -1,0 +1,39 @@
+{
+  "_ayuda": "Precios en euros. Para cambiar un precio, cambia solo el número de 'precio'. No borres comas ni comillas.",
+  "envios": [
+    {"id": "bcn", "nombre": "Envío a Barcelona ciudad", "detalle": "A tu casa, el día que acordemos", "precio": 6, "pide_direccion": true},
+    {"id": "amb", "nombre": "Envío a los alrededores de Barcelona", "detalle": "L'Hospitalet, Badalona, Cornellà, Sant Cugat…", "precio": 10, "pide_direccion": true},
+    {"id": "gra", "nombre": "Punto de encuentro en Granollers", "detalle": "Quedamos contigo por WhatsApp", "precio": 0, "pide_direccion": false}
+  ],
+  "pinatas": [
+    {"id": "leon", "nombre": "León", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "El rey de la fiesta. Ruge de alegría."},
+    {"id": "dino", "nombre": "Dinosaurio", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Dino-mita total."},
+    {"id": "abeja", "nombre": "Abejita", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Zumbando de ganas de romperse."},
+    {"id": "unicornio", "nombre": "Unicornio arcoíris", "seccion": "peques", "categoria": "Fantasía", "precio": 35, "frase": "Mágico por fuera, sorpresa por dentro."},
+    {"id": "pulpo", "nombre": "Pulpo", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Ocho brazos para abrazar la fiesta."},
+    {"id": "elefanta", "nombre": "Elefanta con lazo", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Nunca olvidará tu cumple."},
+    {"id": "monstruo", "nombre": "Monstruo de un ojo", "seccion": "peques", "categoria": "Fantasía", "precio": 35, "frase": "Da miedo… de lo divertido que es."},
+    {"id": "jirafa", "nombre": "Jirafa", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "La más alta de la fiesta."},
+    {"id": "patito", "nombre": "Patito", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Cuac, cuac… ¡a romperlo!"},
+    {"id": "loro", "nombre": "Loro", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Repite conmigo: ¡feliz cumple!"},
+    {"id": "sirena", "nombre": "Sirena", "seccion": "peques", "categoria": "Fantasía", "precio": 35, "frase": "No sabemos si nada, pero en tu fiesta va a triunfar."},
+    {"id": "unicornios", "nombre": "Unicornio rosa", "seccion": "peques", "categoria": "Fantasía", "precio": 35, "frase": "Melena de fiesta y cuerno de oro."},
+    {"id": "vaca", "nombre": "Vaquita", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Muuucha diversión."},
+    {"id": "caballo", "nombre": "Caballo", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "Al galope hacia la fiesta."},
+    {"id": "burro", "nombre": "Burrito", "seccion": "peques", "categoria": "Animales", "precio": 35, "frase": "El clásico que nunca falla."},
+    {"id": "mariposa", "nombre": "Mariposa de flores", "seccion": "peques", "categoria": "Fantasía", "precio": 35, "frase": "Vuela alto, cae llena de sorpresas."},
+    {"id": "balon", "nombre": "Balón de fútbol", "seccion": "peques", "categoria": "Deportes", "precio": 35, "frase": "Gol asegurado en tu cumple."},
+    {"id": "estrella", "nombre": "Estrella clásica", "seccion": "peques", "categoria": "Clásicas", "precio": 35, "frase": "La piñata de toda la vida, con sus siete picos."},
+    {"id": "acordeon", "nombre": "Acordeón", "seccion": "adultos", "categoria": "Música", "precio": 35, "frase": "Para fiestas que suenan a vallenato."},
+    {"id": "radio", "nombre": "Radio retro", "seccion": "adultos", "categoria": "Música", "precio": 35, "frase": "Sube el volumen y dale fuerte."},
+    {"id": "discos", "nombre": "Discos de vinilo", "seccion": "adultos", "categoria": "Música", "precio": 35, "frase": "Un temazo de piñata."},
+    {"id": "guitarra", "nombre": "Guitarra plateada", "seccion": "adultos", "categoria": "Música", "precio": 35, "frase": "Rockea la fiesta."},
+    {"id": "pina", "nombre": "Piña tropical", "seccion": "adultos", "categoria": "Fiesta", "precio": 35, "frase": "Una piña para tu piña de amigos."},
+    {"id": "boladisco", "nombre": "Bola de discoteca", "seccion": "adultos", "categoria": "Fiesta", "precio": 35, "frase": "Que brille hasta romperse."},
+    {"id": "calavera", "nombre": "Calavera mexicana", "seccion": "adultos", "categoria": "Fiesta", "precio": 35, "frase": "Fiesta hasta los huesos."},
+    {"id": "cuerpos", "nombre": "Cuerpos en lencería", "seccion": "adultos", "categoria": "Picantes +18", "precio": 35, "frase": "Para despedidas que nadie va a recordar. Bueno, casi."},
+    {"id": "tanga", "nombre": "Culito con tanga", "seccion": "adultos", "categoria": "Picantes +18", "precio": 35, "frase": "Un culito con mucho arte."},
+    {"id": "payaso", "nombre": "Payaso pícaro", "seccion": "adultos", "categoria": "Picantes +18", "precio": 35, "frase": "El invitado más atrevido de la noche."},
+    {"id": "cerditos", "nombre": "Cerditos traviesos", "seccion": "adultos", "categoria": "Picantes +18", "precio": 35, "frase": "Muy cariñosos. Demasiado."}
+  ]
+}
