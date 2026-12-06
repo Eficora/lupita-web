@@ -93,7 +93,7 @@
     $("fBola").style.setProperty("--c", color(lista, s, p[4]));
     $("fImg").src = `img/pinatas/${s}.webp`; $("fImg").alt = "Piñata " + p[1];
     $("fNombre").textContent = p[1]; $("fFrase").textContent = p[3];
-    $("avisoPago").textContent = "Pago seguro con tarjeta, Apple Pay, Google Pay o Bizum.";
+    $("avisoPago").textContent = "Pago seguro con tarjeta, Apple Pay o Google Pay. ¿Prefieres Bizum? Pide por WhatsApp.";
     pintarFicha();
     body.classList.add("abierta"); $("ficha").setAttribute("aria-hidden", "false");
     $("cerrar").focus();

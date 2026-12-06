@@ -20,9 +20,10 @@ window.LUPITA = {
   // Enlaces de pago de Stripe (Payment Links), uno por cada envío.
   // Créalos en Stripe con el precio total: Barcelona 41 €, alrededores 45 €, Granollers 35 €.
   // Mientras estén vacíos, el botón de pagar lleva al cliente a WhatsApp.
+  // OJO: ahora son enlaces de PRUEBA (test_). Cuando Stripe active la cuenta, cámbialos por los reales.
   pagos: {
-    bcn: "",
-    amb: "",
-    gra: ""
+    bcn: "https://buy.stripe.com/test_00wdR80tV1Kg0mX8CufjG00",
+    amb: "https://buy.stripe.com/test_7sY00i1xZdsYedNg4WfjG01",
+    gra: "https://buy.stripe.com/test_fZu5kC90r4Ws6Ll8CufjG02"
   }
 };
