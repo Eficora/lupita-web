@@ -78,7 +78,7 @@ function iniciar(CAT) {
       `<button type="button" data-foto="${i}" aria-label="Ver foto ${i + 1}"><img src="${f}" alt="" loading="lazy"></button>`).join("") : "";
     $("fNombre").textContent = p[1];
     $("fFrase").textContent = p[3];
-    $("avisoPago").textContent = "Pago seguro con tarjeta, Apple Pay o Google Pay. ¿Prefieres Bizum? Pide por WhatsApp.";
+    $("avisoPago").textContent = "Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay.";
     pintarFicha();
     body.classList.add("abierta"); $("ficha").setAttribute("aria-hidden", "false");
     $("cerrar").focus();
@@ -152,7 +152,7 @@ function iniciar(CAT) {
   }
   async function pagar() {
     const aviso = $("avisoPago"), boton = $("pagar");
-    if (!C.pagosApi) { aviso.textContent = "El pago con tarjeta llega muy pronto. De momento, pide por WhatsApp y te mandamos el Bizum."; return; }
+    if (!C.pagosApi) { aviso.textContent = "El pago con tarjeta llega muy pronto. De momento, pide por WhatsApp."; return; }
     boton.disabled = true; boton.textContent = "Abriendo el pago seguro…";
     try {
       const r = await fetch(C.pagosApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pinata: actual.s, tamano: tam, envio }) });
@@ -235,12 +235,14 @@ function iniciar(CAT) {
   $("galeria").addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
   $("galeria").addEventListener("touchend", (e) => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) moverFoto(d < 0 ? 1 : -1); x0 = null; });
 
-  // Confeti de la portada
-  const cols = ["#E8186F", "#FFC928", "#00A6A6", "#FF7A1A", "#7A3FD1"];
+  // Confeti de la portada: cae sin parar, despacito
+  const cols = ["#E8186F", "#FFC928", "#00A6A6", "#FF7A1A", "#7A3FD1", "#FF9EC4"];
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  if ($("confeti")) $("confeti").innerHTML = Array.from({ length: 22 }, (_, i) => {
-    const w = rnd() > .5 ? 10 : 18, h = w === 10 ? 10 : 6, izq = rnd() < .5;
-    return `<span class="${izq ? "l" : ""}" style="left:${(izq ? rnd() * 3.5 : 94 + rnd() * 4).toFixed(1)}%;top:${(rnd() * 92).toFixed(1)}%;width:${w}px;height:${h}px;background:${cols[i % 5]};border-radius:${w === 10 ? "50%" : "3px"};transform:rotate(${Math.round(rnd() * 180)}deg)"></span>`;
+  if ($("confeti")) $("confeti").innerHTML = Array.from({ length: 42 }, (_, i) => {
+    const forma = i % 3, w = forma === 0 ? 10 : forma === 1 ? 16 : 7, h = forma === 0 ? 10 : forma === 1 ? 7 : 18;
+    const dur = 7 + rnd() * 7;
+    return `<span class="${i % 2 ? "x" : ""}" style="left:${(rnd() * 100).toFixed(1)}%;width:${w}px;height:${h}px;background:${cols[i % cols.length]};` +
+      `border-radius:${forma === 0 ? "50%" : "2px"};--d:${dur.toFixed(1)}s;--r:${Math.round(rnd() * 360)}deg;--v:${Math.round(40 + rnd() * 60) * (rnd() < .5 ? -1 : 1)}px;animation-delay:-${(rnd() * dur).toFixed(1)}s"></span>`;
   }).join("");
 
   pintar();
