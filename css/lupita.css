@@ -328,3 +328,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid #3B2443;padding-top:18px;fon
 .compara .pz.on{opacity:1}
 .compara .pz.on .caja{stroke:var(--rosa);stroke-width:1}
 .compara figcaption{font-size:12.5px;color:var(--gris);text-align:center;margin-top:2px}
+/* botón flotante de WhatsApp */
+.wa-flota{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;padding:12px 18px 12px 12px;font:800 16px var(--titulos);box-shadow:0 8px 24px rgba(34,20,29,.28);animation:wa-entra .5s ease-out 1s both}
+.wa-flota svg{width:34px;height:34px;flex:none}
+.wa-flota:hover{background:#1EBE5A}
+.wa-flota:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.abierta .wa-flota,.edad .wa-flota{display:none}
+@keyframes wa-entra{from{transform:translateY(90px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:600px){.wa-flota{right:14px;bottom:14px;padding:12px}.wa-flota span{display:none}.wa-flota svg{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.wa-flota{animation:none}}
