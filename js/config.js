@@ -9,5 +9,5 @@ window.LUPITA = {
 
   // Dirección del servidor de pagos (Cloudflare Worker).
   // Mientras esté vacía, el botón de pagar avisa al cliente de que pida por WhatsApp.
-  pagosApi: ""
+  pagosApi: "https://lupita-pagos.fgarcia-5b7.workers.dev"
 };
