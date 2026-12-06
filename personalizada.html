@@ -39,7 +39,7 @@
     <div class="full"><label for="pFotos">Fotos de referencia</label><div class="subir"><span id="subirTxt">Pulsa aquí o arrastra tus fotos</span><input id="pFotos" type="file" accept="image/*" multiple></div><div class="miniaturas" id="mini"></div></div>
     <div><label for="pNombre">Tu nombre</label><input id="pNombre" type="text" autocomplete="given-name"></div>
     <div><label for="pTel">Tu WhatsApp</label><input id="pTel" type="tel" autocomplete="tel" placeholder="612 345 678"></div>
-    <div><label for="pTam">Tamaño</label><select id="pTam"><option>Estándar 45 × 65 × 35 cm</option><option>Más grande</option><option>Más pequeña</option><option>No lo sé</option></select></div>
+    <div><label for="pTam">Tamaño</label><select id="pTam"><option>Pequeña 23 × 33 × 18 cm</option><option selected>Mediana 34 × 48 × 26 cm</option><option>Grande 45 × 63 × 35 cm</option><option>Otro tamaño</option><option>No lo sé</option></select></div>
     <div><label for="pFecha">Fecha de la fiesta</label><input id="pFecha" type="date"></div>
     <div class="full"><label for="pIdea">Cuéntanos tu idea</label><textarea id="pIdea" placeholder="Un dinosaurio verde con el nombre Leo y el número 5"></textarea></div>
     <div class="full"><label class="check"><input id="pAcepto" type="checkbox"><span>He leído la <a href="privacidad.html" target="_blank">política de privacidad</a> y acepto que Lupita use mis datos y fotos para hacerme el presupuesto.</span></label></div>
@@ -77,12 +77,14 @@
 <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fNombre" aria-hidden="true">
   <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
   <div class="g">
-    <div class="foto"><span class="bola" id="fBola"><img id="fImg" src="img/pinatas/leon.webp" alt=""></span><span class="pega xl" data-precio>35 €</span></div>
+    <div class="foto"><button type="button" class="foto-btn" id="fBolaBtn" aria-label="Ver las fotos en grande"><span class="bola" id="fBola"><img id="fImg" src="img/pinatas/leon.webp" alt=""></span><span class="lupa" aria-hidden="true">🔍 Ver fotos</span></button><span class="pega xl" data-precio>35 €</span><div class="minis" id="fMinis"></div></div>
     <div class="info">
       <h2 id="fNombre">León</h2>
       <p class="frase" id="fFrase"></p>
-      <div class="medidas"><span><b>45 cm</b>ancho</span><span><b>65 cm</b>alto</span><span><b>35 cm</b>fondo</span></div>
-      <div role="radiogroup" aria-label="Elige el envío" id="opcEnvio" style="display:grid;gap:8px"></div>
+      <div role="radiogroup" aria-label="Elige el tamaño" id="opcTam" class="tams"></div>
+         <div class="medidas" id="fMedidas"></div>
+         <figure class="compara" id="fCompara"></figure>
+         <div role="radiogroup" aria-label="Elige el envío" id="opcEnvio" style="display:grid;gap:8px"></div>
       <div class="resumen"><div><span>Piñata</span><b data-precio>35 €</b></div><div><span>Envío</span><b id="rEnvio">6 €</b></div><div class="t"><span>Total</span><span id="rTotal">41 €</span></div></div>
       <button class="btn full" id="pagar" type="button">Pagar con tarjeta</button>
       <p class="aviso-pago" id="avisoPago">Pago seguro con tarjeta, Apple Pay o Google Pay. ¿Prefieres Bizum? Pide por WhatsApp.</p>
@@ -97,6 +99,13 @@
   <div class="btns"><button class="btn" id="si18" type="button">Sí, tengo 18 o más</button><button class="btn sec" id="no18" type="button" style="background:transparent;color:#FBEEF5">No, volver</button></div>
 </div>
 
+<div class="galeria" id="galeria" role="dialog" aria-modal="true" aria-label="Fotos de la piñata" aria-hidden="true">
+  <button type="button" class="g-x" id="gCerrar" aria-label="Cerrar las fotos">✕</button>
+  <button type="button" class="g-f ant" id="gAnt" aria-label="Foto anterior">‹</button>
+  <img id="gImg" src="" alt="">
+  <button type="button" class="g-f sig" id="gSig" aria-label="Foto siguiente">›</button>
+  <span class="g-n" id="gCuenta"></span>
+</div>
 <script src="js/config.js"></script>
 <script src="js/tienda.js"></script>
 </body>

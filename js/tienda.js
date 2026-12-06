@@ -3,20 +3,25 @@ function iniciar(CAT) {
   const C = window.LUPITA;
   const $ = (id) => document.getElementById(id);
   const eur = (n) => (n ? n.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " €" : "Gratis");
-  const MED = "45 × 65 × 35 cm";
+  const TAM = CAT.tamanos;
+  const tamPor = (id) => TAM.find((t) => t.id === id) || TAM[0];
 
   // El catálogo (precios, envíos y piñatas) está en catalogo.json
   const PEQUES = CAT.pinatas.filter((p) => p.seccion === "peques").map((p) => [p.id, p.nombre, p.categoria, p.frase]);
   const ADULTOS = CAT.pinatas.filter((p) => p.seccion === "adultos").map((p) => [p.id, p.nombre, p.categoria, p.frase]);
-  const PRECIO = Object.fromEntries(CAT.pinatas.map((p) => [p.id, p.precio]));
+  // precio de una piñata en un tamaño (p, m o g)
+  const precioDe = (s, t) => { const p = CAT.pinatas.find((q) => q.id === s); return p.precios ? p.precios[t] : p.precio; };
+  const preciosDe = (s) => TAM.map((t) => precioDe(s, t.id)).filter((n) => n != null);
+  const PRECIO = Object.fromEntries(CAT.pinatas.map((p) => [p.id, Math.min(...preciosDe(p.id))]));
+  const FOTOS = Object.fromEntries(CAT.pinatas.map((p) => [p.id, [`img/pinatas/${p.id}.webp`, ...(p.fotos || []).map((f) => "img/pinatas/" + f)]]));
   const ENVIOS = CAT.envios;
-  const MINIMO = Math.min(...CAT.pinatas.map((p) => p.precio));
-  const desdeTxt = (n) => (CAT.pinatas.some((p) => p.precio !== n) ? "desde " : "") + (n ? n.toLocaleString("es-ES") + " €" : "Gratis");
+  const MINIMO = Math.min(...Object.values(PRECIO));
+  const desdeTxt = (n) => (CAT.pinatas.some((p) => preciosDe(p.id).some((x) => x !== n)) ? "desde " : "") + (n ? n.toLocaleString("es-ES") + " €" : "Gratis");
   const COL_P = ["#FFE7A0", "#C9F0EE", "#FFD3E4"];
   const COL_A = ["#3B1F48", "#4A2553", "#341A40"];
   const TODAS = [...PEQUES.map((p) => [...p, "p"]), ...ADULTOS.map((p) => [...p, "a"])];
 
-  let mayor = false, actual = null, envio = ENVIOS[0].id, pendiente = null;
+  let mayor = false, actual = null, envio = ENVIOS[0].id, pendiente = null, tam = CAT.tamano_inicial || TAM[0].id, fotoN = 0;
   try { mayor = localStorage.getItem("lupita-18") === "1"; } catch (e) {}
   const filtro = { p: "Todas", a: "Todas" };
 
@@ -37,9 +42,9 @@ function iniciar(CAT) {
       return `<article class="card">
         ${esPicante(c) ? '<span class="tag18">+18</span>' : ""}
         <div class="bola${oculta ? " velo" : ""}" style="--c:${color(lista, s, k)}"><img src="img/pinatas/${s}.webp" alt="Piñata ${n}" loading="lazy" width="600" height="600"></div>
-        <span class="pega">${eur(PRECIO[s])}</span>
+        <span class="pega">${preciosDe(s).length > 1 ? "desde " : ""}${eur(PRECIO[s])}</span>
         <h3>${n}</h3>
-        <div class="med">${MED}</div>
+        <div class="med">${TAM.length} tamaños${FOTOS[s].length > 1 ? ` · ${FOTOS[s].length} fotos` : ""}</div>
         <p class="frase">${f}</p>
         <button type="button" class="btn full" data-abrir="${s}">${oculta ? "Ver (+18)" : "La quiero"}</button>
       </article>`;
@@ -52,11 +57,11 @@ function iniciar(CAT) {
   const PAGINA = document.body.dataset.pagina;
 
   // Tabla de envíos
-  if ($("tablaEnvios")) $("tablaEnvios").innerHTML = `<tr><td>Piñata en 3D<small>${MED}, sin relleno</small></td><td class="p">${desdeTxt(MINIMO)}</td></tr>` +
+  if ($("tablaEnvios")) $("tablaEnvios").innerHTML =     TAM.map((t) => `<tr><td>Tamaño ${t.nombre.toLowerCase()}<small>${t.medidas}</small></td><td class="p">${desdeTxt(Math.min(...CAT.pinatas.map((q) => precioDe(q.id, t.id)).filter((n) => n != null)))}</td></tr>`).join("") +
     ENVIOS.map((e) => `<tr><td>${e.nombre}<small>${e.detalle}</small></td><td class="p">${e.precio ? "+ " + eur(e.precio) : "Gratis"}</td></tr>`).join("");
   document.querySelectorAll("[data-precio]").forEach((el) => {
     const m = el.closest("[data-abrir]");
-    if (!el.closest("#ficha")) el.textContent = m && PRECIO[m.dataset.abrir] ? eur(PRECIO[m.dataset.abrir]) : desdeTxt(MINIMO);
+    if (!el.closest("#ficha")) el.textContent = m && PRECIO[m.dataset.abrir] ? (preciosDe(m.dataset.abrir).length > 1 ? "desde " : "") + eur(PRECIO[m.dataset.abrir]) : desdeTxt(MINIMO);
   });
 
   // Ficha
@@ -67,25 +72,82 @@ function iniciar(CAT) {
     actual = { s, n: p[1] };
     const lista = p[4] === "p" ? PEQUES : ADULTOS;
     $("fBola").style.setProperty("--c", color(lista, s, p[4]));
-    $("fImg").src = `img/pinatas/${s}.webp`; $("fImg").alt = "Piñata " + p[1];
+    if (precioDe(s, tam) == null) tam = TAM.find((t) => precioDe(s, t.id) != null).id;
+    fotoN = 0; verFoto();
+    $("fMinis").innerHTML = FOTOS[s].length > 1 ? FOTOS[s].map((f, i) =>
+      `<button type="button" data-foto="${i}" aria-label="Ver foto ${i + 1}"><img src="${f}" alt="" loading="lazy"></button>`).join("") : "";
     $("fNombre").textContent = p[1];
-    document.querySelectorAll("#ficha [data-precio]").forEach((el) => (el.textContent = eur(PRECIO[s]))); $("fFrase").textContent = p[3];
+    $("fFrase").textContent = p[3];
     $("avisoPago").textContent = "Pago seguro con tarjeta, Apple Pay o Google Pay. ¿Prefieres Bizum? Pide por WhatsApp.";
     pintarFicha();
     body.classList.add("abierta"); $("ficha").setAttribute("aria-hidden", "false");
     $("cerrar").focus();
   }
+  // Fotos de la piñata: la principal y la galería a pantalla completa
+  function verFoto() {
+    const f = FOTOS[actual.s], real = fotoN > 0;
+    $("fImg").src = f[fotoN]; $("fImg").alt = `Piñata ${actual.n}, foto ${fotoN + 1} de ${f.length}`;
+    $("fBola").classList.toggle("real", real);
+    $("fMinis").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === fotoN));
+    if ($("galeria").classList.contains("on")) {
+      $("gImg").src = f[fotoN]; $("gImg").alt = $("fImg").alt;
+      $("gCuenta").textContent = `${fotoN + 1} / ${f.length}`;
+      $("gAnt").hidden = $("gSig").hidden = f.length < 2;
+    }
+  }
+  function moverFoto(d) { const n = FOTOS[actual.s].length; fotoN = (fotoN + d + n) % n; verFoto(); }
+  function abrirGaleria() { $("galeria").classList.add("on"); $("galeria").setAttribute("aria-hidden", "false"); verFoto(); $("gCerrar").focus(); }
+  function cerrarGaleria() { $("galeria").classList.remove("on"); $("galeria").setAttribute("aria-hidden", "true"); }
+  // Dibujo a escala: la piñata en sus 3 tamaños junto a un niño de 4 años y una hoja oficio (1 unidad = 1 cm)
+  function comparar() {
+    const SUELO = 122, NINO = 105, HOJA = [21.6, 33];
+    const med = (t) => t.medidas.replace(" cm", "").split(" × ").map(Number);
+    const lista = TAM.filter((t) => precioDe(actual.s, t.id) != null);
+    let x = 4, out = "";
+    const txt = (cx, y, t, cls = "") => `<text x="${cx}" y="${y}" text-anchor="middle" class="${cls}">${t}</text>`;
+    // niño
+    const nx = x + 14;
+    out += `<g class="nino"><circle cx="${nx}" cy="${SUELO - NINO + 9}" r="9"/><rect x="${nx - 11}" y="${SUELO - NINO + 19}" width="22" height="44" rx="8"/>` +
+      `<rect x="${nx - 18}" y="${SUELO - NINO + 22}" width="7" height="36" rx="3.5"/><rect x="${nx + 11}" y="${SUELO - NINO + 22}" width="7" height="36" rx="3.5"/>` +
+      `<rect x="${nx - 10}" y="${SUELO - 46}" width="9" height="46" rx="4"/><rect x="${nx + 1}" y="${SUELO - 46}" width="9" height="46" rx="4"/></g>` +
+      txt(nx, SUELO + 9, "Niño 4 años") + txt(nx, SUELO + 16, "1,05 m", "s");
+    x += 36;
+    // hoja oficio
+    out += `<rect class="hoja" x="${x}" y="${SUELO - HOJA[1]}" width="${HOJA[0]}" height="${HOJA[1]}" rx="1"/>` +
+      `<path class="hoja-l" d="M${x + 4} ${SUELO - 27}h13M${x + 4} ${SUELO - 22}h13M${x + 4} ${SUELO - 17}h9"/>` +
+      txt(x + HOJA[0] / 2, SUELO + 9, "Hoja oficio") + txt(x + HOJA[0] / 2, SUELO + 16, "22 × 33 cm", "s");
+    x += HOJA[0] + 7;
+    // piñatas
+    lista.forEach((t) => {
+      const [an, al] = med(t), on = t.id === tam;
+      out += `<g class="pz${on ? " on" : ""}" data-tam="${t.id}"><rect class="caja" x="${x}" y="${SUELO - al}" width="${an}" height="${al}" rx="3"/>` +
+        `<image href="${FOTOS[actual.s][0]}" x="${x}" y="${SUELO - al}" width="${an}" height="${al}" preserveAspectRatio="xMidYMax meet"/></g>` +
+        txt(x + an / 2, SUELO + 9, t.nombre, on ? "on" : "") + txt(x + an / 2, SUELO + 16, `${al} cm alto`, "s");
+      x += an + 6;
+    });
+    const W = x - 2;
+    $("fCompara").innerHTML = `<svg viewBox="0 0 ${W} 142" role="img" aria-label="Comparación de tamaños: la piñata ${tamPor(tam).nombre.toLowerCase()} mide ${med(tamPor(tam))[1]} cm de alto; un niño de 4 años mide unos 105 cm y una hoja oficio 33 cm.">` +
+      `<line class="suelo" x1="0" y1="${SUELO}" x2="${W}" y2="${SUELO}"/>${out}</svg>` +
+      `<figcaption>Dibujo a escala. Toca un tamaño para elegirlo.</figcaption>`;
+  }
   function cerrar() {
+    cerrarGaleria();
     body.classList.remove("abierta", "edad"); $("puerta").classList.remove("on");
     $("ficha").setAttribute("aria-hidden", "true");
   }
   function pintarFicha() {
+    $("opcTam").innerHTML = TAM.filter((t) => precioDe(actual.s, t.id) != null).map((t) =>
+      `<button type="button" class="tam" role="radio" aria-checked="${tam === t.id}" data-tam="${t.id}"><b>${t.nombre}</b><small>${t.medidas}</small><em>${eur(precioDe(actual.s, t.id))}</em></button>`).join("");
+    const T = tamPor(tam), [an, al, fo] = T.medidas.replace(" cm", "").split(" × ");
+    $("fMedidas").innerHTML = `<span><b>${an} cm</b>ancho</span><span><b>${al} cm</b>alto</span><span><b>${fo} cm</b>fondo</span>`;
+    document.querySelectorAll("#ficha [data-precio]").forEach((el) => (el.textContent = eur(precioDe(actual.s, tam))));
+    comparar();
     $("opcEnvio").innerHTML = ENVIOS.map((e) =>
       `<button type="button" class="envio" role="radio" aria-checked="${envio === e.id}" data-envio="${e.id}"><i class="pto"></i><span>${e.nombre}<small>${e.detalle}</small></span><em>${e.precio ? "+ " + eur(e.precio) : "Gratis"}</em></button>`).join("");
-    const e = ENVIOS.find((x) => x.id === envio), pr = PRECIO[actual.s];
+    const e = ENVIOS.find((x) => x.id === envio), pr = precioDe(actual.s, tam);
     $("rEnvio").textContent = eur(e.precio);
     $("rTotal").textContent = eur(pr + e.precio);
-    const msg = `¡Hola Lupita! Quiero la piñata ${actual.n} (${MED}).\nEntrega: ${e.nombre} (${eur(e.precio)})\nTotal: ${eur(pr + e.precio)}`;
+    const msg = `¡Hola Lupita! Quiero la piñata ${actual.n}, tamaño ${T.nombre.toLowerCase()} (${T.medidas}).\nEntrega: ${e.nombre} (${eur(e.precio)})\nTotal: ${eur(pr + e.precio)}`;
     $("fWa").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
   }
   async function pagar() {
@@ -93,7 +155,7 @@ function iniciar(CAT) {
     if (!C.pagosApi) { aviso.textContent = "El pago con tarjeta llega muy pronto. De momento, pide por WhatsApp y te mandamos el Bizum."; return; }
     boton.disabled = true; boton.textContent = "Abriendo el pago seguro…";
     try {
-      const r = await fetch(C.pagosApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pinata: actual.s, envio }) });
+      const r = await fetch(C.pagosApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pinata: actual.s, tamano: tam, envio }) });
       const d = await r.json();
       if (!r.ok || !d.url) throw new Error(d.error || "Error");
       window.location.href = d.url;
@@ -138,10 +200,18 @@ function iniciar(CAT) {
 
   // Eventos
   document.addEventListener("click", (e) => {
+    const g = e.target.closest && e.target.closest("#fCompara [data-tam]");
+    if (g) { tam = g.dataset.tam; pintarFicha(); return; }
     const b = e.target.closest("button,a"); if (!b) return;
     if (b.dataset.f) { filtro[b.dataset.f] = b.dataset.c; pintar(); }
     else if (b.dataset.abrir) abrir(b.dataset.abrir);
     else if (b.dataset.envio) { envio = b.dataset.envio; pintarFicha(); }
+    else if (b.dataset.tam) { tam = b.dataset.tam; pintarFicha(); }
+    else if (b.dataset.foto) { fotoN = +b.dataset.foto; verFoto(); }
+    else if (b.id === "fBolaBtn") abrirGaleria();
+    else if (b.id === "gAnt") moverFoto(-1);
+    else if (b.id === "gSig") moverFoto(1);
+    else if (b.id === "gCerrar") { cerrarGaleria(); $("fBolaBtn").focus(); }
     else if (b.id === "pagar") pagar();
     else if (b.id === "cerrar" || b.id === "no18") cerrar();
     else if (b.id === "si18") {
@@ -153,7 +223,17 @@ function iniciar(CAT) {
     else if (b.closest("#menu")) $("menu").classList.remove("on");
   });
   $("veloFondo").addEventListener("click", cerrar);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+  document.addEventListener("keydown", (e) => {
+    const g = $("galeria").classList.contains("on");
+    if (e.key === "Escape") { if (g) { cerrarGaleria(); $("fBolaBtn").focus(); } else cerrar(); }
+    else if (g && e.key === "ArrowLeft") moverFoto(-1);
+    else if (g && e.key === "ArrowRight") moverFoto(1);
+  });
+  $("galeria").addEventListener("click", (e) => { if (e.target.id === "galeria") cerrarGaleria(); });
+  // deslizar con el dedo en la galería
+  let x0 = null;
+  $("galeria").addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  $("galeria").addEventListener("touchend", (e) => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) moverFoto(d < 0 ? 1 : -1); x0 = null; });
 
   // Confeti de la portada
   const cols = ["#E8186F", "#FFC928", "#00A6A6", "#FF7A1A", "#7A3FD1"];

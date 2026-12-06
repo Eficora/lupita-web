@@ -283,3 +283,47 @@ footer .legal{grid-column:1/-1;border-top:1px solid #3B2443;padding-top:18px;fon
 .indice-legal a{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--tinta);text-decoration:none}
 .indice-legal a[aria-current]{background:var(--rosa);color:#fff}
 .btn:disabled{opacity:.6;cursor:wait}
+
+/* tamaños y fotos de la ficha */
+.foto-btn{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;cursor:zoom-in;border-radius:50%}
+.foto-btn:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
+.ficha .foto{grid-template-rows:auto auto;align-content:center;gap:14px}
+.ficha .foto .bola{display:block}
+.ficha .bola.real img{inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:none}
+.lupa{position:absolute;right:6%;bottom:6%;background:#fff;color:var(--tinta);border-radius:999px;padding:6px 12px;font:800 14px var(--titulos);box-shadow:0 4px 14px rgba(34,20,29,.18)}
+.minis{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.minis:empty{display:none}
+.minis button{width:58px;height:58px;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer}
+.minis button[aria-current=true]{border-color:var(--rosa)}
+.minis img{width:100%;height:100%;object-fit:cover;display:block}
+.tams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tam{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:2px solid var(--linea);border-radius:16px;background:#fff;cursor:pointer;text-align:center;color:var(--tinta)}
+.tam b{font:800 17px var(--titulos)}
+.tam small{font-size:11.5px;color:var(--gris)}
+.tam em{font-style:normal;font:800 18px var(--titulos);color:var(--rosa-txt,#C2105A)}
+.tam[aria-checked=true]{border-color:var(--rosa);background:#FFF2F7}
+.galeria{position:fixed;inset:0;z-index:80;background:rgba(20,10,20,.96);display:none;place-items:center;padding:56px 12px}
+.galeria.on{display:grid}
+.galeria img{max-width:100%;max-height:calc(100vh - 120px);border-radius:18px;background:var(--crema);object-fit:contain}
+.g-x,.g-f{position:absolute;border:0;background:#fff;color:var(--tinta);border-radius:50%;width:48px;height:48px;font:800 26px/1 var(--titulos);cursor:pointer;display:grid;place-items:center}
+.g-x{top:12px;right:12px;font-size:20px}
+.g-f{top:50%;transform:translateY(-50%)}
+.g-f.ant{left:12px}.g-f.sig{right:12px}
+.g-f[hidden]{display:none}
+.g-n{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font:700 15px var(--texto,sans-serif)}
+@media (max-width:760px){.ficha .foto-btn{width:min(240px,70%);margin:auto}.ficha .foto .bola{width:100%}.tam small{font-size:10.5px}}
+/* comparación de tamaño a escala */
+.compara{margin:0;background:var(--crema);border-radius:16px;padding:10px 10px 6px}
+.compara svg{display:block;width:100%;height:auto}
+.compara text{font:700 6px var(--texto);fill:var(--tinta)}
+.compara text.s{font-weight:400;font-size:5px;fill:#6B5A64}
+.compara text.on{fill:var(--rosa);font-weight:800}
+.compara .suelo{stroke:#D8C7CF;stroke-width:.8}
+.compara .nino{fill:#CBB8C4}
+.compara .hoja{fill:#fff;stroke:#BFAEB8;stroke-width:.7}
+.compara .hoja-l{stroke:#E2D6DC;stroke-width:1}
+.compara .pz{cursor:pointer;opacity:.38;transition:opacity .2s}
+.compara .pz .caja{fill:none;stroke:#BFAEB8;stroke-width:.6;stroke-dasharray:2 1.5}
+.compara .pz.on{opacity:1}
+.compara .pz.on .caja{stroke:var(--rosa);stroke-width:1}
+.compara figcaption{font-size:12.5px;color:var(--gris);text-align:center;margin-top:2px}

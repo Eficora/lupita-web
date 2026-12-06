@@ -35,7 +35,7 @@
       <h1>Piñatas que se rompen <em>de risa</em></h1>
       <p>Elige tu piñata y el envío. Te la llevamos a casa en Barcelona. ¿Granollers? La recoges gratis.</p>
       <div class="ctas"><a class="btn" href="#peques">Ver piñatas</a><a class="btn sec" href="personalizada.html">Quiero una a medida</a></div>
-      <div class="datos"><span><i></i>Hechas a mano</span><span><i></i>45 × 65 × 35 cm</span><span><i></i>Tarjeta o Bizum</span></div>
+      <div class="datos"><span><i></i>Hechas a mano</span><span><i></i>3 tamaños</span><span><i></i>Tarjeta o Bizum</span></div>
     </div>
     <div class="circ">
       <img src="img/pinatas/unicornio.webp" alt="Piñata de unicornio arcoíris" width="600" height="600">
@@ -43,14 +43,14 @@
     </div>
   </div>
   <div class="wrap destacadas">
-    <button class="mini" type="button" data-abrir="dino"><span class="bola" style="--c:#C9F0EE"><img src="img/pinatas/dino.webp" alt=""></span><span><strong>Dino</strong><small>45 × 65 × 35 cm</small><span class="pega" data-precio>35 €</span></span></button>
-    <button class="mini" type="button" data-abrir="sirena"><span class="bola" style="--c:#FFD3E4"><img src="img/pinatas/sirena.webp" alt=""></span><span><strong>Sirena</strong><small>45 × 65 × 35 cm</small><span class="pega" data-precio>35 €</span></span></button>
-    <button class="mini" type="button" data-abrir="leon"><span class="bola" style="--c:#FFE7A0"><img src="img/pinatas/leon.webp" alt=""></span><span><strong>León</strong><small>45 × 65 × 35 cm</small><span class="pega" data-precio>35 €</span></span></button>
+    <button class="mini" type="button" data-abrir="dino"><span class="bola" style="--c:#C9F0EE"><img src="img/pinatas/dino.webp" alt=""></span><span><strong>Dino</strong><small>3 tamaños</small><span class="pega" data-precio>35 €</span></span></button>
+    <button class="mini" type="button" data-abrir="sirena"><span class="bola" style="--c:#FFD3E4"><img src="img/pinatas/sirena.webp" alt=""></span><span><strong>Sirena</strong><small>3 tamaños</small><span class="pega" data-precio>35 €</span></span></button>
+    <button class="mini" type="button" data-abrir="leon"><span class="bola" style="--c:#FFE7A0"><img src="img/pinatas/leon.webp" alt=""></span><span><strong>León</strong><small>3 tamaños</small><span class="pega" data-precio>35 €</span></span></button>
   </div>
 </section>
 
 <section class="band" id="peques"><div class="wrap">
-  <div class="cab"><div><h2>Para peques</h2><p>Animales y personajes hechos a mano. Todas miden 45 × 65 × 35 cm y vienen sin relleno.</p></div><div class="chips" id="fP"></div></div>
+  <div class="cab"><div><h2>Para peques</h2><p>Animales y personajes hechos a mano. Elige entre 3 tamaños. Vienen sin relleno.</p></div><div class="chips" id="fP"></div></div>
   <div class="grid" id="gP"></div>
   <p class="nota">¿Otro animal, otros colores o el nombre del cumpleañero? Pide una <a href="personalizada.html">piñata personalizada</a>.</p>
 </div></section>
@@ -78,7 +78,7 @@
   </div>
   <div>
     <h2>Dudas</h2>
-    <details open><summary>¿Qué tamaño tienen?</summary><p>Son piñatas en 3D de 45 cm de ancho, 65 cm de alto y 35 cm de fondo.</p></details>
+    <details open><summary>¿Qué tamaño tienen?</summary><p>Hay 3 tamaños: pequeña (23 × 33 × 18 cm), mediana (34 × 48 × 26 cm) y grande (45 × 63 × 35 cm). Las medidas son ancho × alto × fondo.</p></details>
     <details><summary>¿Vienen con relleno?</summary><p>No. Vienen vacías para que las rellenes a tu gusto.</p></details>
     <details><summary>¿Cómo pago?</summary><p>En la web, con tarjeta, Apple Pay o Google Pay. Si prefieres Bizum, pide por WhatsApp y te pasamos el número.</p></details>
     <details><summary>¿Dónde es el punto de encuentro?</summary><p>En Granollers. Cuando hagas el pedido te escribimos por WhatsApp para quedar el día y la hora.</p></details>
@@ -99,12 +99,14 @@
 <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fNombre" aria-hidden="true">
   <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
   <div class="g">
-    <div class="foto"><span class="bola" id="fBola"><img id="fImg" src="img/pinatas/leon.webp" alt=""></span><span class="pega xl" data-precio>35 €</span></div>
+    <div class="foto"><button type="button" class="foto-btn" id="fBolaBtn" aria-label="Ver las fotos en grande"><span class="bola" id="fBola"><img id="fImg" src="img/pinatas/leon.webp" alt=""></span><span class="lupa" aria-hidden="true">🔍 Ver fotos</span></button><span class="pega xl" data-precio>35 €</span><div class="minis" id="fMinis"></div></div>
     <div class="info">
       <h2 id="fNombre">León</h2>
       <p class="frase" id="fFrase"></p>
-      <div class="medidas"><span><b>45 cm</b>ancho</span><span><b>65 cm</b>alto</span><span><b>35 cm</b>fondo</span></div>
-      <div role="radiogroup" aria-label="Elige el envío" id="opcEnvio" style="display:grid;gap:8px"></div>
+      <div role="radiogroup" aria-label="Elige el tamaño" id="opcTam" class="tams"></div>
+         <div class="medidas" id="fMedidas"></div>
+         <figure class="compara" id="fCompara"></figure>
+         <div role="radiogroup" aria-label="Elige el envío" id="opcEnvio" style="display:grid;gap:8px"></div>
       <div class="resumen"><div><span>Piñata</span><b data-precio>35 €</b></div><div><span>Envío</span><b id="rEnvio">6 €</b></div><div class="t"><span>Total</span><span id="rTotal">41 €</span></div></div>
       <button class="btn full" id="pagar" type="button">Pagar con tarjeta</button>
       <p class="aviso-pago" id="avisoPago">Pago seguro con tarjeta, Apple Pay o Google Pay. ¿Prefieres Bizum? Pide por WhatsApp.</p>
@@ -119,6 +121,13 @@
   <div class="btns"><button class="btn" id="si18" type="button">Sí, tengo 18 o más</button><button class="btn sec" id="no18" type="button" style="background:transparent;color:#FBEEF5">No, volver</button></div>
 </div>
 
+<div class="galeria" id="galeria" role="dialog" aria-modal="true" aria-label="Fotos de la piñata" aria-hidden="true">
+  <button type="button" class="g-x" id="gCerrar" aria-label="Cerrar las fotos">✕</button>
+  <button type="button" class="g-f ant" id="gAnt" aria-label="Foto anterior">‹</button>
+  <img id="gImg" src="" alt="">
+  <button type="button" class="g-f sig" id="gSig" aria-label="Foto siguiente">›</button>
+  <span class="g-n" id="gCuenta"></span>
+</div>
 <script src="js/config.js"></script>
 <script src="js/tienda.js"></script>
 </body>

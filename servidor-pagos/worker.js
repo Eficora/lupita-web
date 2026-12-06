@@ -35,6 +35,17 @@ export default {
     const envio = cat.envios.find((e) => e.id === pedido.envio);
     if (!pinata || !envio) return respuesta({ error: "Piñata o envío no válido" }, 400, origen);
 
+    // Tamaño (p, m o g). Si el catálogo aún no tiene tamaños, se usa el precio único.
+    const tamanos = cat.tamanos || [];
+    let tam = null, precio = pinata.precio;
+    if (pinata.precios) {
+      tam = tamanos.find((t) => t.id === (pedido.tamano || cat.tamano_inicial));
+      precio = tam ? pinata.precios[tam.id] : undefined;
+      if (!tam || typeof precio !== "number") return respuesta({ error: "Tamaño no válido" }, 400, origen);
+    }
+    const medidas = tam ? tam.medidas : "45 × 65 × 35 cm";
+    const nombre = `Piñata ${pinata.nombre}` + (tam ? ` (${tam.nombre.toLowerCase()})` : "");
+
     const cent = (euros) => String(Math.round(euros * 100));
     const pagina = pinata.seccion === "adultos" ? "adultos.html" : "index.html";
     const f = new URLSearchParams({
@@ -45,14 +56,15 @@ export default {
       cancel_url: `${WEB}/${pagina}`,
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "eur",
-      "line_items[0][price_data][unit_amount]": cent(pinata.precio),
-      "line_items[0][price_data][product_data][name]": `Piñata ${pinata.nombre}`,
-      "line_items[0][price_data][product_data][description]": "Piñata 3D hecha a mano. 45 × 65 × 35 cm. Sin relleno.",
+      "line_items[0][price_data][unit_amount]": cent(precio),
+      "line_items[0][price_data][product_data][name]": nombre,
+      "line_items[0][price_data][product_data][description]": `Piñata 3D hecha a mano. ${medidas}. Sin relleno.`,
       "line_items[0][price_data][product_data][images][0]": `${WEB}/img/pinatas/jpg/${pinata.id}.jpg`,
       "phone_number_collection[enabled]": "true",
       "metadata[pinata]": pinata.nombre,
+      "metadata[tamano]": tam ? tam.nombre : "única",
       "metadata[envio]": envio.nombre,
-      "payment_intent_data[description]": `Piñata ${pinata.nombre} · ${envio.nombre}`,
+      "payment_intent_data[description]": `${nombre} · ${envio.nombre}`,
       "custom_text[submit][message]": "Te escribimos por WhatsApp en menos de 24 horas para acordar la entrega."
     });
     if (envio.precio > 0) {
